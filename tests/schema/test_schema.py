@@ -27,6 +27,16 @@
 #       "value": 100,
 #       "units": "%"
 #       }
+#     },
+#     {
+#     "interval": "2026-12-23T18:39:13/2026-12-23T18:42:55",
+#     "name": "@deepseek-ai/dsh",
+#     "version": "0.2.2-rc.5",
+#     "model": "deepseek-v4.1-flash-1017",
+#     "contribution": {
+#       "value": 1,
+#       "units": "%"
+#       }
 #     }
 #   ]
 #
@@ -102,6 +112,10 @@ class SchemaTests(unittest.TestCase):
             if method in {"get", "post", "put", "patch", "delete"}
         ]
         self.assertEqual(len(operation_ids), len(set(operation_ids)))
+
+    def test_problem_details_allow_extension_members(self):
+        problem = self.spec["components"]["schemas"]["CecropsProblemDetails"]
+        self.assertIs(True, problem.get("additionalProperties"))
 
     def test_success_responses_are_json_and_yaml(self):
         for path, item in self.spec["paths"].items():
